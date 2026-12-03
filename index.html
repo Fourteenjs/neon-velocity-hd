@@ -392,7 +392,7 @@ loadSave();
 /* ================= PROCEDURAL TEXTURES ================= */
 function canvasTex(w,h,draw,rx,ry){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rx)t.repeat.set(rx,ry||rx);t.anisotropy=4;t.encoding=THREE.sRGBEncoding;return t;}
 function asphaltTex(){return canvasTex(512,512,function(x,w,h){
-  x.fillStyle='#23232b';x.fillRect(0,0,w,h);
+  x.fillStyle='#16161d';x.fillRect(0,0,w,h);
   var r=RNG(7);for(var i=0;i<2600;i++){x.fillStyle='rgba('+(20+r()*40|0)+','+(20+r()*40|0)+','+(26+r()*46|0)+',.5)';x.fillRect(r()*w,r()*h,2,2);}
   x.fillStyle='#e8e8e8';x.fillRect(w/2-4,0,8,60);x.fillStyle='#ffcf3d';x.fillRect(14,0,5,h);x.fillRect(w-19,0,5,h);
   x.fillStyle='rgba(255,255,255,.05)';x.fillRect(0,0,w,10);
@@ -547,13 +547,13 @@ function buildEnvironment(skyIdx){
   /* retro sun with slats */
   var sun=new THREE.Mesh(new THREE.CircleGeometry(220,48),new THREE.MeshBasicMaterial({map:sunTex(),transparent:true,fog:false}));
   sun.position.set(-1700,420,-2800);sun.lookAt(0,100,0);sun.name='sun';eg.add(sun);
-  var sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('#ff963c'),transparent:true,opacity:.55,fog:false,depthWrite:false}));
-  sunGlow.scale.set(900,900,1);sunGlow.position.copy(sun.position);eg.add(sunGlow);
+  var sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('#ff963c'),transparent:true,opacity:.32,fog:false,depthWrite:false}));
+  sunGlow.scale.set(650,650,1);sunGlow.position.copy(sun.position);eg.add(sunGlow);
   /* ground grid */
   var ground=new THREE.Mesh(new THREE.PlaneGeometry(11000,11000),new THREE.MeshStandardMaterial({map:gridTex(),roughness:.9,metalness:.1}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.2;ground.receiveShadow=true;ground.name='ground';eg.add(ground);
   /* lights */
-  hemi=new THREE.HemisphereLight(sk.hemi,sk.hemiG,.95);eg.add(hemi);
+  hemi=new THREE.HemisphereLight(sk.hemi,sk.hemiG,.85);eg.add(hemi);
   sunLight=new THREE.DirectionalLight(sk.sun,sk.sunI);sunLight.position.set(-300,420,-260);
   sunLight.castShadow=true;sunLight.shadow.mapSize.set(2048,2048);
   sunLight.shadow.camera.left=-90;sunLight.shadow.camera.right=90;sunLight.shadow.camera.top=90;sunLight.shadow.camera.bottom=-90;
