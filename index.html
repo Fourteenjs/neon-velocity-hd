@@ -531,7 +531,7 @@ function makeEnvMap(skyIdx){
   s2.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:skyTex(sk.top,sk.mid,sk.bot),side:THREE.BackSide})));
   var sun2=new THREE.Mesh(new THREE.CircleGeometry(9,32),new THREE.MeshBasicMaterial({color:0xffe9a0}));
   sun2.position.set(-30,14,-45); sun2.lookAt(0,0,0); s2.add(sun2);
-  var tex=_pmrem.fromScene(s2,0.05).texture;
+  var tex=_pmrem.fromScene(s2,0.02).texture;
   _envMaps[skyIdx]=tex; return tex;
 }
 function buildEnvironment(skyIdx){
